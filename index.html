@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>00NexusByte — Ноутбуки будущего</title>
+    <style>
+        :root {
+            --primary: #00f7ff;
+            --secondary: #ff00d4;
+            --dark: #0a0a12;
+            --light: #ffffff;
+            --accent: #00e6ff;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--dark);
+            color: var(--light);
+            line-height: 1.6;
+        }
+
+        header {
+            background: linear-gradient(135deg, var(--dark), #121220);
+            padding: 2rem 1rem;
+            text-align: center;
+            box-shadow: 0 4px 20px rgba(0, 255, 255, 0.2);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .logo-container {
+            margin-bottom: 1rem;
+        }
+
+        .logo {
+            width: 250px;
+            height: auto;
+            filter: drop-shadow(0 0 10px var(--primary)) drop-shadow(0 0 20px var(--secondary));
+            animation: glow 2s ease-in-out infinite alternate;
+        }
+
+        @keyframes glow {
+            from { filter: drop-shadow(0 0 10px var(--primary)) drop-shadow(0 0 20px var(--secondary)); }
+            to { filter: drop-shadow(0 0 20px var(--primary)) drop-shadow(0 0 30px var(--secondary)); }
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            margin: 1rem 0;
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-shadow: 0 0 10px rgba(0, 255, 255, 0.5);
+        }
+
+        .slogan {
+            font-size: 1.2rem;
+            opacity: 0.9;
+            margin-bottom: 1.5rem;
+        }
+
+        nav {
+            background: rgba(10, 10, 18, 0.8);
+            padding: 1rem;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        nav ul {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 2rem;
+        }
+
+        nav a {
+            color: var(--light);
+            text-decoration: none;
+            font-weight: 600;
+            padding: 0.5rem 1rem;
+            border-radius: 5px;
+            transition: all 0.3s ease;
+        }
+
+        nav a:hover {
+            color: var(--accent);
+            background: rgba(0, 255, 255, 0.1);
+            transform: translateY(-2px);
+        }
+
+        main {
+            padding: 2rem 1rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        section {
+            margin-bottom: 3rem;
+            padding: 2rem;
+            background: rgba(20, 20, 30, 0.5);
+            border-radius: 15px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(0, 255, 255, 0.2);
+        }
+
+        h2 {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+            color: var(--primary);
+            text-shadow: 0 0 5px var(--primary);
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .product-card {
+            background: rgba(10, 10, 20, 0.7);
+            border: 1px solid rgba(0, 255, 255, 0.3);
+            border-radius: 10px;
+            padding: 1.5rem;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0, 255, 255, 0.2);
+        }
+
+        .product-image {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+            border-radius: 8px;
+            margin-bottom: 1rem;
+            background: linear-gradient(45deg, #00f7ff, #ff00d4);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #000;
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+
+        .product-title {
+            font-size: 1.2rem;
+            margin-bottom: 0.5rem;
+            color: var(--light);
+        }
+
+        .product-price {
+            font-size: 1.5rem;
+            color: var(--accent);
+            font-weight: bold;
+            margin: 0.5rem 0;
+        }
+
+        .product-specs {
+            font-size: 0.9rem;
+            color: #aaa;
+            margin-bottom: 1rem;
+        }
+
+        .btn {
+            display: inline-block;
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            color: var(--dark);
+            padding: 0.75rem 1.5rem;
+            border-radius: 25px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            box-shadow: 0 0 15px rgba(0, 255, 255, 0.3);
+        }
+
+        .btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 25px rgba(0, 255, 255, 0.5);
+        }
+
+        .contact-form {
+            display: grid;
+            gap: 1rem;
+        }
+
+        input, textarea {
+            width: 100%;
+            padding: 0.75rem;
+            border: 1px solid rgba(0, 255, 255, 0.3);
+            background: rgba(20, 20, 30, 0.5);
+            color: var(--light);
+            border-radius: 5px;
+            font-size: 1rem;
+        }
+
+        button {
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            color: var(--dark);
+            border: none;
+            padding: 0.75rem 1.5rem;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            box-shadow: 0 0 15px rgba(0, 255, 255, 0.3);
+        }
+
+        button:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 25px rgba(0, 255, 255, 0.5);
+        }
+
+        footer {
+            background: rgba(10, 10, 18, 0.9);
+            padding: 2rem 1rem;
+            text-align: center;
+            margin-top: 2rem;
+            border-top: 1px solid rgba(0, 255, 255, 0.2);
+        }
+
+        .social-links {
+            margin: 1rem 0;
+        }
+
+        .social-links a {
+            color: var(--light);
+            margin: 0 0.5rem;
+            font-size: 1.5rem;
+            transition: color 0.3s ease;
+        }
+
+        .social-links a:hover {
+            color: var(--accent);
+        }
+
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2rem;
+            }
+            nav ul {
+                flex-direction: column;
+                gap: 0.5rem;
+            }
+            .products-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+    <div class="logo-container">
+        <img src="https://via.placeholder.com/250x100/0a0a12/00f7ff?text=NexusByte+Logo" alt="Логотип 00NexusByte" class="logo">
+    </div>
+    <h1>00NexusByte</h1>
+    <p class="slogan">Технологии будущего — уже сегодня</p>
+
+    <!-- Новый блок с командой -->
+    <div class="team-section" style="margin-top: 1.5rem; padding: 1rem; background: rgba(0, 255, 255, 0.05); border-radius: 10px; border: 1px solid rgba(0, 255, 255, 0.2);">
+        <h3 style="color: var(--accent); font-size: 1.3rem; margin-bottom: 0.5rem;">Наши лидеры</h3>
+        <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 2rem; font-size: 1.1rem;">
+            <div style="text-align: center; padding: 0.8rem; background: rgba(10, 10, 18, 0.6); border-radius: 8px; border: 1px solid rgba(255, 0, 212, 0.3);">
+                <strong style="color: var(--secondary); display: block; margin-bottom: 0.3rem;">Славик Царапкин</strong>
+                <span style="opacity: 0.8;">Главный директор по пиву!</span>
+            </div>
+            <div style="text-align: center; padding: 0.8rem; background: rgba(10, 10, 18, 0.6); border-radius: 8px; border: 1px solid rgba(0, 255, 255, 0.3);">
+                <strong style="color: var(--primary); display: block; margin-bottom: 0.3rem;">Марлэс</strong>
+                <span style="opacity: 0.8;">Ноутбук таңдау бойынша кеңесші</span>
+            </div>
+        </div>
+    </div>
+    </header>
+
+    <nav>
+        <ul>
+            <li><a href="#home">Главная</a></li>
+            <li><a href="#catalog">Каталог</a></li>
+            <li><a href="#about">О нас</a></li>
+            <li><a href="#contacts">Контакты</a></li>
+        </ul>
+    </nav>
+
+    <main>
+        <section id="home">
+            <h2>Добро пожаловать в 00NexusByte</h2>
+            <p>Мы предлагаем самые современные ноутбуки от ведущих брендов — с гарантией, доставкой и профессиональной поддержкой. Найдите свой идеальный ноутбук прямо сейчас!</p>
+            <a href="#catalog" class="btn">Перейти в каталог</a>
+        </section>
+
+        <section id="catalog">
+            <h2>Популярные модели</h2>
+            <div class="products-grid">
+                <div class="product-card">
+                    <div class="product-image">Ноутбук 1</div>
+                    <h3 class="product-title">NexusByte Pro X1</h3>
+                    <p class="product-specs">Intel Core i7, 16GB RAM, 512GB SSD, 15.6" FullHD</p>
+                    <div class="product-price">₽89 990</div>
+                    <a href="#" class="btn">Купить</a>
+                </div>
+
+                <div class="product-card">
+                    <div class="product-image">Ноутбук 2</div>
+                    <h3 class="product-title">NexusByte UltraBook M2</h3>
+                    <p class="product-specs">AMD Ryzen 9, 32GB RAM, 1TB NVMe, 14" OLED</p>
+                    <div class="product-price">₽129 990</div>
+                    <a href="#" class="btn">Купить</a>
+                </div>
+
+                <div class="product-card">
+                    <div class="product-image">Ноутбук 3</div>
+                    <h3 class="product-title">NexusByte Gamer Z9</h3>
+                    <p class="product-specs">RTX 4070, Intel i9, 64GB RAM, 17.3" 144Hz</p>
+                    <div class="product-price">₽189 990</div>
+                    <a href="#" class="btn">Купить</a>
+                </div>
+
+                <div class="product-card">
+                    <div class="product-image">Ноутбук 4</div>
+                    <h3 class="product-title">NexusByte Mini S1</h3>
+                    <p class="product-specs">Intel Core i5, 8GB RAM, 256GB SSD, 13.3" IPS</p>
+                    <div class="product-price">₽49 990</div>
+                    <a href="#" class="btn">Купить</a>
+                </div>
+            </div>
+        </section>
+
+        <section id="about">
+            <h2>О компании</h2>
+            <p>ООО «00NexusByte» — это молодая, динамично развивающаяся компания, специализирующаяся на продаже ноутбуков высокого класса. Мы работаем напрямую с производителями и официальными дистрибьюторами, что позволяет нам предлагать лучшие цены и гарантии.</p>
+            <p>Наши преимущества:</p>
+            <ul style="margin-left: 1.5rem; margin-top: 0.5rem;">
+                <li>Гарантия 2 года на все товары</li>
+                <li>Бесплатная доставка по всей России</li>
+                <li>Профессиональная консультация при выборе</li>
+                <li>Обмен и возврат в течение 14 дней</li>
+            </ul>
+        </section>
+
+        <section id="contacts">
+            <h2>Свяжитесь с нами</h2>
+            <div style="display: flex; flex-wrap: wrap; gap: 2rem; align-items: flex-start;">
+                <div style="flex: 1; min-width: 300px;">
+                    <h3>Контактная информация</h3>
+                    <p>📍 Адрес: г. Москва, ул. Технопарковая, д. 10</p>
+                    <p>📞 Телефон: +79889744084 Царапкин Альфа банк </p>
+                    <p>✉️ Email: info@nexusbyte.ru</p>
+                    <p>🕒 Режим работы: Пн-Пт 9:00–18:00</p>
+                </div>
+                <div style="flex: 1; min-width: 300px;">
+                    <h3>Напишите нам</h3>
+                    <form class="contact-form">
+                        <input type="text" placeholder="Ваше имя" required>
+                        <input type="email" placeholder="Email" required>
+                        <input type="tel" placeholder="Телефон">
+                        <textarea rows="4" placeholder="Сообщение" required></textarea>
+                        <button type="submit">Отправить</button>
+                    </form>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2025 ООО "00NexusByte". Все права защищены.</p>
+        <div class="social-links">
+            <a href="#">📱 VK</a>
+            <a href="#">📘 Telegram</a>
+            <a href="#">🐦 Twitter</a>
+            <a href="#">📸 Instagram</a>
+        </div>
+        <p>Продажа ноутбуков с доставкой по всей России</p>
+    </footer>
+</body>
+</html>
